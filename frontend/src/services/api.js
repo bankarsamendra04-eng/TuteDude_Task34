@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://localhost:5000';
+const API_BASE_URL = "https://postboard-681i.onrender.com/";
 
 /**
  * Helper to perform fetch requests and handle JSON responses/errors uniformly.

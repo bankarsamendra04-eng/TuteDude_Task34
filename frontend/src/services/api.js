@@ -1,10 +1,12 @@
-const API_BASE_URL = "https://postboard-681i.onrender.com/";
+const API_BASE_URL = 'https://postboard-681i.onrender.com';
 
 /**
  * Helper to perform fetch requests and handle JSON responses/errors uniformly.
  */
 async function request(path, options = {}) {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const baseUrl = API_BASE_URL.replace(/\/+$/, '');
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  const response = await fetch(`${baseUrl}${normalizedPath}`, {
     headers: {
       'Content-Type': 'application/json',
       ...options.headers,
